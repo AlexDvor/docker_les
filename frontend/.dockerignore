@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Source code
+src/
+public/
+tsconfig.json
+vite.config.ts
+index.html
+package*.json
+
+# Environment variables
+.env
+.env.*
+
+# Logs
+*.log
+
+# Git
+.git/
+.gitignore

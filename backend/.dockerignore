@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Source code
+src/
+tsconfig.json
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+
+# Logs
+*.log
+
+# Git
+.git/
+.gitignore

@@ -1,0 +1,3 @@
+bucket = "replace-with-the-bootstrap-bucket"
+key    = "task-manager/dev/terraform.tfstate"
+region = "eu-west-1"

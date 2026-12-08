@@ -10,7 +10,10 @@ const filters = [
   { value: 'completed', label: 'Виконані' },
 ] as const;
 
-export default function App() {
+export default function App({ onSignOut, authError }: {
+  onSignOut?: () => Promise<void>;
+  authError?: string;
+}) {
   const model = useTasks();
   const [filter, setFilter] = useState<TaskFilter>('all');
   const [editor, setEditor] = useState<Task | 'new' | null>(null);
@@ -46,6 +49,9 @@ export default function App() {
             </button>
           ))}
         </div>
+        {onSignOut && (
+          <button className="button secondary" onClick={() => void onSignOut()}>Вийти</button>
+        )}
       </aside>
       <main className="workspace">
         <header className="page-header">
@@ -56,6 +62,7 @@ export default function App() {
           </button>
         </header>
         {model.actionError && <p className="error" role="alert">{model.actionError}</p>}
+        {authError && <p className="error" role="alert">{authError}</p>}
         {editor && (
           <TaskForm key={editor === 'new' ? 'new' : editor.id}
             initial={editor === 'new' ? undefined : editor} busy={model.busy}

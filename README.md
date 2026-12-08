@@ -50,9 +50,7 @@ docker compose up --build
 
 ## Статичний фронтенд для CloudFront
 
-У каталозі `frontend/` виконайте `npm ci` і `npm run build`. Завантажте **вміст** `frontend/dist/` у корінь S3 origin і задайте `index.html` як Default Root Object у CloudFront.
-
-Спрямуйте стандартний CloudFront behavior до S3, а `/api/*` — до origin бекенду Express. API очікує повний шлях із префіксом `/api`. Для цього behavior виберіть `CachingDisabled` і групу методів, що включає `GET`, `POST`, `PATCH` та `DELETE`. Браузер звертатиметься до API через той самий домен CloudFront. [Налаштування cache behaviors у CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html)
+CloudFront роздає статичні файли з приватного S3. Запити `/api/*` на тому самому домені йдуть до HTTP API. Кроки першого деплою, публікації React та підключення входу через OIDC описані в [інструкції Terraform](terraform/README.md).
 
 ## API
 

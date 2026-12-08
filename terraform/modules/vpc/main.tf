@@ -5,4 +5,27 @@ resource "aws_vpc" "main" {
     
 } 
 
+resource "aws_subnet" "private_app_a" {
+    vpc_id= aws_vpc.main.id
+    cidr_block = cidrsubnet(var.cidr_block, 8, 11)
+    availability_zone = var.availability_zone_a
+    map_public_ip_on_launch = false
+    tags = {
+        Name = "private-app-a"
+    }
+} 
+
+resource "aws_subnet" "private_app_b" {
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = cidrsubnet(var.cidr_block, 8, 12)
+  availability_zone       = var.availability_zone_b
+  map_public_ip_on_launch = false
+
+  tags = {
+    Name = "private-app-b"
+  }
+}
+
+
+
   

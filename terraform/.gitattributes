@@ -1,2 +1,0 @@
-deploy-frontend.sh text eol=lf
-build-backend.sh text eol=lf

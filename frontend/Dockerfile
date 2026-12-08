@@ -1,7 +1,15 @@
-FROM nginx:stable-alpine
+FROM node:22-bookworm-slim
 
-COPY dist/ /usr/share/nginx/html/
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+WORKDIR /app
+RUN chown node:node /app
+USER node
 
+COPY package.json package-lock.json ./
+RUN npm ci
 
-EXPOSE 80
+COPY . ./
+RUN npm run build
+
+EXPOSE 8080
+
+CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0", "--port", "8080"]
